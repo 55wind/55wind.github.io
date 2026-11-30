@@ -42,7 +42,7 @@
       <p class="thesis">I build AI systems that hold up under attack<sup><a href="#fn1" aria-describedby="fn1">1</a></sup>, and I use AI to take repetitive work out of security<sup><a href="#fn2" aria-describedby="fn2">2</a></sup>.</p>
       <ol class="notes">
         <li id="fn1"><a href="#edge-trust">SARO</a>, trusted offloading for edge AI, and <a href="#agenttrace">AgentTrace</a>, which stops risky AI-agent actions before they run.</li>
-        <li id="fn2">A <a href="#procurement">compliance LLM</a> that quotes its evidence, and a <a href="#deepfake">deepfake detector</a> that writes the takedown request for the victim.</li>
+        <li id="fn2"><a href="#lscope">L-SCOPE</a>, which checks each open-source vulnerability against the code before anyone patches, a <a href="#procurement">compliance LLM</a> that quotes its evidence, and a <a href="#deepfake">deepfake detector</a> that writes the takedown request for the victim.</li>
       </ol>
     </div>
     <dl class="facts">
@@ -65,12 +65,39 @@
 <section class="section wrap" id="work" aria-labelledby="work-h">
   <h2 id="work-h">Selected work</h2>
 
+  <article class="project" id="lscope">
+    <div class="meta">
+      <p>Nov 2026</p>
+      <p>LOTTE AX Challenge 2026, Task 6 (Lotte Innovate)</p>
+      <p class="result award">Finalist</p>
+      <p class="links"><a href="https://github.com/55wind/l-scope">Code</a></p>
+    </div>
+    <div class="body has-fig">
+      <div class="text">
+        <h3>L-SCOPE</h3>
+        <p class="lead">Checks each open-source vulnerability against the code and the deployment before anyone patches, and answers affected, not affected or undecided, citing the file and line.</p>
+        <p class="constraint">Without AI keys it still runs end to end on rules alone, leaving the conditions only AI can judge undecided. The assistant that answers questions about the results uses only a local LLM, so code and verdicts stay in-house.</p>
+        <ul>
+          <li>Builds a CycloneDX SBOM from pip, npm, Maven and Composer, and reads it with the Dockerfile, Kubernetes, Helm, AWS SAM, Serverless and Terraform definitions to see what actually ships.</li>
+          <li>Four agent roles. An investigator turns the advisory into conditions and checks them in the code, a challenger on a different model looks for counterexamples, false comments and instructions aimed at AI, a fixer writes the change and its test plan, and an explainer describes the likely damage with checked past cases. Deterministic code verifies every citation and applies the verdict rules.</li>
+          <li>Every verdict gets an evidence lock: its conditions, evidence and premises (file hashes, config values, deployment, the owner's answers, feed time) in a Merkle tree, with a signed run log. When a premise changes, only that verdict is investigated again.</li>
+          <li>On the organizer's three sample services it matched all 69 of my own verification labels. First scans took 4.6 to 9.2 minutes, and an unchanged rerun about 10 seconds with no tokens.</li>
+        </ul>
+        <p class="stack">Python, OpenAI Agents SDK, tree-sitter, CycloneDX, FastAPI, Ollama</p>
+      </div>
+      <figure>
+        <img src="assets/img/lscope.webp" width="1360" height="850" loading="lazy" alt="L-SCOPE results screen in Korean for sample service B: 146 candidates, 3 in CISA KEV and 6 with public exploits, 9 affected, 14 to confirm and 123 not affected.">
+        <figcaption>Sample service B after the final run: 146 candidates, 9 affected, 14 to confirm, 123 not affected. Answering 16 operator questions re-decides the 14 open ones.</figcaption>
+      </figure>
+    </div>
+  </article>
+
   <article class="project" id="procurement">
     <div class="meta">
       <p>Aug – Sep 2026</p>
       <p>DACON competition</p>
       <p class="result">5th on the private leaderboard, Macro F1 0.77455</p>
-      <p class="links"><span class="private"><span class="bar" aria-hidden="true"></span>Private: competition data</span></p>
+      <p class="links"><a href="https://github.com/55wind/procurement-compliance-llm">Code</a></p>
     </div>
     <div class="body">
       <div class="text">
@@ -83,7 +110,7 @@
           <li>Self-labeled a sample of the 20,000 unlabeled notices with frontier LLMs.</li>
           <li>Paired bootstrap tests on dev to separate real gains from run-to-run noise. The result advanced the team to the final evaluation round.</li>
         </ul>
-        <p class="stack">Python, vLLM, gemma-4-26B-A4B-it</p>
+        <p class="stack">Python, vLLM, gemma-4-26B-A4B-it. Code only; the competition data is not published.</p>
       </div>
     </div>
   </article>
@@ -198,6 +225,32 @@
     </div>
   </article>
 
+  <article class="project" id="maeumsumgil">
+    <div class="meta">
+      <p>Jun – Sep 2026</p>
+      <p>Korea Tourism Organization project</p>
+      <p>Team of four</p>
+      <p class="links"><a href="https://mungsmu-fe-8fw7.vercel.app">Live demo</a> <a href="https://github.com/Mungsmu/Mungsmu_FE">Code</a></p>
+    </div>
+    <div class="body has-fig">
+      <div class="text">
+        <h3>Maeum Sumgil</h3>
+        <p class="lead">Travel in Gangwon for people with panic disorder, for whom a long tunnel can bring on an attack. It finds routes with no tunnels, ranks tourist spots by the tunnels on the way, and keeps the driver company through a tunnel that cannot be avoided.</p>
+        <ul>
+          <li>Real-road routing on Valhalla with every tunnel excluded. Each route is matched back to OpenStreetMap to list the tunnels it passes, with their names and lengths. Chuncheon Station to Sokcho Beach has 22 tunnels on the shortest route (1 h 48 min) and none on the avoiding one (5 h 15 min).</li>
+          <li>Turn-by-turn navigation with tunnel approach banners, rerouting after 250 m off course, and a simulated position when GPS drops inside a tunnel.</li>
+          <li>A safety score for tourist spots from TourAPI, based on the number and total length of tunnels of 500 m or more on the way there.</li>
+          <li>My part was routing, navigation and the spot ranking. Teammates built the companion mode, the mobile app and the Spring Boot backend.</li>
+        </ul>
+        <p class="stack">React, Vite, Kakao Maps, Valhalla, OpenStreetMap, TourAPI, Spring Boot</p>
+      </div>
+      <figure>
+        <img src="assets/img/maeumsumgil.webp" width="1360" height="829" loading="lazy" alt="Maeum Sumgil tourist-spot page in Korean: spots around Chuncheon with safety scores, from 100 for Soyang River Skywalk with no tunnels on the way to 63 for Sogeumsan Suspension Bridge with five.">
+        <figcaption>Spots from Chuncheon ranked by the tunnels on the way. Soyang River Skywalk scores 100 with none; Sogeumsan Suspension Bridge scores 63 with five, 4.4 km in all.</figcaption>
+      </figure>
+    </div>
+  </article>
+
   <article class="project" id="edge-trust">
     <div class="meta">
       <p>2025 – 2026</p>
@@ -244,6 +297,36 @@
   <h2 id="more-h">More projects</h2>
   <ul class="index">
     <li>
+      <h3><a href="https://github.com/55wind/policy-diffusion-radar">Policy Diffusion Radar</a></h3>
+      <p>Traces how a local policy spreads across Korea's 17 metropolitan councils, from 9,886 meeting minutes of 2024 and 2025: who raised it first, who followed, and who will take it up in the next six months. In a time-split backtest, 98 of the 100 most likely council and policy pairs were right. Every claim cites the minutes, date and exact passage, using local open models only.</p>
+      <p class="ix-meta">2026, DATA·AI Analysis Competition, National Assembly Library problem 4600</p>
+    </li>
+    <li>
+      <h3><a href="https://github.com/55wind/jeju-neighborhood-radar">Jeju Neighborhood Economy Radar</a></h3>
+      <p>Ask in one sentence why café sales in Aewol fell, and it splits the change in card spending into customers, visits and spend per visit, with a source for every number. A second copilot helps data center staff review export requests on nine checks. Rules do all the arithmetic and the AI only reads questions and writes sentences. Python standard library only, 489 tests.</p>
+      <p class="ix-meta">2026, Jeju AI and Big Data AI Agent Challenge</p>
+    </li>
+    <li>
+      <h3><a href="https://github.com/55wind/have-you-eaten">Have You Eaten?</a></h3>
+      <p>Tell an agent who you miss, and it buys them a meal at a shop near them. PayPal holds the money and captures only the price of what they eat at the counter, and an unused hold is voided. Three agents, with every amount and decision checked by code, and an MCP server so other assistants can send a meal too.</p>
+      <p class="ix-meta">2026, PayPal AI Hackathon. <a href="https://have-you-eaten.onrender.com">Live demo</a></p>
+    </li>
+    <li>
+      <h3><a href="https://github.com/55wind/wakecar">WakeCar</a></h3>
+      <p>A nap app for Hyundai's Pleos in-car platform. It wakes a parked driver in stages with light, sound, airflow and the seatback, and the alarm stops only after a task with the car's controls, such as pressing the brake twice. The nap ends at once if a door opens or the car moves.</p>
+      <p class="ix-meta">2026, Hyundai Motor Group Pleos app contest</p>
+    </li>
+    <li>
+      <h3><a href="https://github.com/youth-heackathon/ieum-fe">Ieum Handbook</a></h3>
+      <p>A care handover book. A carer records routines by voice and photo, and if they suddenly collapse, a QR code hands the record to a stand-in carer in two stages, the second only with the carer's approval. My part was the React front end.</p>
+      <p class="ix-meta">2026, youth hackathon, team project</p>
+    </li>
+    <li>
+      <h3>DACON code competitions</h3>
+      <p><a href="https://github.com/55wind/deepvoice-model">Deepfake voice detection</a>: decides whether a clip contains speech and music and whether each is AI-generated, for 1,200 files in 60 minutes on one L4 GPU with no internet. <a href="https://github.com/55wind/blackbox-accident-analysis">Dashcam analysis</a>: detects re-recorded footage and classifies the accident situation and the vehicle's motion.</p>
+      <p class="ix-meta">2026, DACON 236749 and 236753</p>
+    </li>
+    <li>
       <h3><a href="https://github.com/55wind/jb-finai-challenge">JB Compliance Copilot</a></h3>
       <p>Reviews financial ads while they are being written. A 28-rule engine plus LLM review, a simulator that shows how five consumer personas misread the copy, five languages, human approval and an audit log. 118 tests.</p>
       <p class="ix-meta">2026, JB Financial Group Fin:AI Challenge</p>
@@ -264,14 +347,19 @@
       <p class="ix-meta">2026, fintech contest demo</p>
     </li>
     <li>
-      <h3>BrainPartner</h3>
+      <h3><a href="https://github.com/55wind/ai-champion">BrainPartner</a></h3>
       <p>Judges an existing idea against patents, papers, products and past winners, then scores it on a contest's official rubric. Nine-stage pipeline on Cloud Run and Pub/Sub with Gemini, BM25 and embedding retrieval, and an evidence gate.</p>
-      <p class="ix-meta">2026, GCP and Vertex AI <span class="private"><span class="bar" aria-hidden="true"></span>Private</span></p>
+      <p class="ix-meta">2026, GCP and Vertex AI</p>
     </li>
     <li>
       <h3><a href="https://github.com/55wind/climate-table">Climate Table</a></h3>
       <p>Move heatwave, drought or cold-snap sliders and watch cabbage, apple and rice prices respond. A ridge regression in pure Python on weather and wholesale price data, with no dependencies.</p>
       <p class="ix-meta">2026, KMA Weather and Climate AI Hackathon</p>
+    </li>
+    <li>
+      <h3><a href="https://github.com/55wind/writing-korean-proposal-docs">Korean proposal docs skill</a></h3>
+      <p>A Claude Code skill for Korean contest proposals in Word and HWP: tables and captions, architecture and service-flow figures, a checker for HWP formatting rules, and page checks on the PDF.</p>
+      <p class="ix-meta">2026, open source</p>
     </li>
   </ul>
 </section>
@@ -305,6 +393,7 @@
 <section class="section wrap" id="awards" aria-labelledby="awards-h">
   <h2 id="awards-h">Awards</h2>
   <ol class="rows awards">
+    <li><span class="y">2026</span><span class="t">Finalist<span class="v">LOTTE AX Challenge 2026, Task 6 (Lotte Innovate)</span></span></li>
     <li><span class="y">2026</span><span class="t">Outstanding Paper Award<span class="v">INTCOM 2026, KSII</span></span></li>
     <li><span class="y">2026</span><span class="t">Silver Prize<span class="v">AI@Home Matter AX Sprint 2026, developer hackathon</span></span></li>
     <li><span class="y">2026</span><span class="t">Gold Prize<span class="v">Sangmyung University Startup Idea Competition</span></span></li>
@@ -326,7 +415,7 @@
 </main>
 
 <footer class="foot wrap">
-  <p>Kun Woo Park. Updated October 2026.</p>
+  <p>Kun Woo Park. Updated November 2026.</p>
   <p><a href="https://github.com/55wind">GitHub</a> <a href="https://www.linkedin.com/in/kun-woo-park-4306931a8/">LinkedIn</a> <a href="#top">Back to top</a></p>
 </footer>
 </body>
